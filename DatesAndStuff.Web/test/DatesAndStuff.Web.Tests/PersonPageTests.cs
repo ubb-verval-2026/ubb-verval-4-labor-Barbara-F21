@@ -135,6 +135,7 @@ public class PersonPageTests
         salaryAfterSubmission.Should().BeApproximately(expectedSalaryValue, 0.001);
     }
 
+    [TestCase(-10.0)]
     [TestCase(-10.1)]
     [TestCase(-11.2)]
     [TestCase(-100.0)]
