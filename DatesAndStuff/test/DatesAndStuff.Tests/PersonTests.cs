@@ -105,9 +105,16 @@ public class PersonTests
         // throw new NotImplementedException();
     }
 
-    [Test]
-    public void IncreaseSalary_SmallerThanMinusTenPerc_ShouldFail()
+    //[TestCase(-10.0)]
+    [TestCase(-10.01)]
+    [TestCase(-11.0)]
+    [TestCase(-150.0)]
+    public void IncreaseSalary_SmallerThanMinusTenPerc_ShouldFail(double percentage)
     {
         // throw new NotImplementedException();
+        var sut = PersonFactory.CreateTestPerson();
+
+        Action act = () => sut.IncreaseSalary(percentage);
+        act. Should().Throw<ArgumentOutOfRangeException>();
     }
 }
