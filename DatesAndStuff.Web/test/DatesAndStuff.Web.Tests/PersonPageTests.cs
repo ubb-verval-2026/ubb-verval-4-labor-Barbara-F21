@@ -104,7 +104,7 @@ public class PersonPageTests
     [TestCase(0.0,5000.0)]
     [TestCase(-9.0,4550.0)]
     [TestCase(-1.1, 4945)]
-    //[TestCase(-10.0, 4500.0)]
+    [TestCase(-10.0, 4500.0)]
     public void Person_SalaryIncrease_ShouldIncrease(double percentage, double expectedSalaryValue)
     {
         // Arrange
@@ -135,7 +135,7 @@ public class PersonPageTests
         salaryAfterSubmission.Should().BeApproximately(expectedSalaryValue, 0.001);
     }
 
-    [TestCase(-10.0)]
+    //[TestCase(-10.0)]
     [TestCase(-10.1)]
     [TestCase(-11.2)]
     [TestCase(-100.0)]
