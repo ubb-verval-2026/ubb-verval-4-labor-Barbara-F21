@@ -34,7 +34,8 @@ public class PersonPageTests
         {
             FileName = "dotnet",
             //Arguments = $"run --project \"{webProjectPath}\"",
-            Arguments = "dotnet run --no-build",
+            //Arguments = "dotnet run --no-build",
+            Arguments = "run",
             WorkingDirectory = webProjFolderPath,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
@@ -132,6 +133,43 @@ public class PersonPageTests
         var salaryLabel = wait.Until(ExpectedConditions.ElementExists(By.XPath("//*[@data-test='DisplayedSalary']")));
         var salaryAfterSubmission = double.Parse(salaryLabel.Text);
         salaryAfterSubmission.Should().BeApproximately(expectedSalaryValue, 0.001);
+    }
+
+    [TestCase(-10.1)]
+    [TestCase(-11.2)]
+    [TestCase(-100.0)]
+    [TestCase(-150.0)]
+    public void Person_SalaryIncrease_ShouldThrowError(double percentage)
+    {
+        // Arrange
+        driver.Navigate().GoToUrl(BaseURL);
+        driver.FindElement(By.XPath("//*[@data-test='PersonPageNavigation']")).Click();
+
+        var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(5));
+
+        //nem megy a negativra hanem
+        //megvarjuk hogy letezzen az elem
+        wait.Until(ExpectedConditions.ElementExists(By.XPath("//*[@data-test='SalaryIncreasePercentageInput']")));
+        Thread.Sleep(500);
+        //Blazornak ido kell, mig renderelessel kesz lesz
+
+        //var input = wait.Until(ExpectedConditions.ElementExists(By.XPath("//*[@data-test='SalaryIncreasePercentageInput']")));
+        var input = driver.FindElement(By.XPath("//*[@data-test='SalaryIncreasePercentageInput']")); //ujra megkeresi s most mar stabil
+        input.Clear();
+        input.SendKeys(percentage.ToString(System.Globalization.CultureInfo.InvariantCulture)); //Windows -9,0 s Blazer -9.0
+
+        // Act
+        var submitButton = driver.FindElement(By.XPath("//*[@data-test='SalaryIncreaseSubmitButton']")); //ezt is ujra megkeresi s igy megy
+        submitButton.Click();
+
+        // Assert
+        Thread.Sleep(500);
+
+        var validationSummary = driver.FindElement(By.XPath("//*[@data-test='ValidationSummary']"));
+        validationSummary.Text.Should().NotBeEmpty();
+
+        var validationMessage = driver.FindElement(By.XPath("//*[@data-test='ValidationMessage']"));
+        validationMessage.Text.Should().NotBeEmpty();
     }
 
 
